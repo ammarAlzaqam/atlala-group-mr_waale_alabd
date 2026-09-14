@@ -248,7 +248,8 @@ const AdvCard = ({ title, icon, index, label }) => (
 );
 
 const FacilityCard = ({ facility }) => {
-  const { images, icon, title, des, price, availability, label } = facility;
+  const { coverImg, images, icon, title, des, price, availability, label } =
+    facility;
 
   return (
     <div
@@ -260,7 +261,7 @@ const FacilityCard = ({ facility }) => {
       {/* coverImg and icon */}
       <div className="relative">
         <img
-          src={images[0]}
+          src={coverImg}
           alt="facility-img"
           className={clsx(
             "w-full h-70 sm:h-55 object-cover rounded-xl transition-all duration-300",
@@ -295,7 +296,7 @@ const FacilityCard = ({ facility }) => {
           </div>
           <Link
             to={`/services/${label}`}
-            className="btn w-full bg-transparent border-transparent text-secondary-600 gap-3"
+            className="btn w-full bg-transparent border-transparent border-b-4 border-b-primary-100 rounded-xl text-secondary-600 shadow-md shadow-primary-100 gap-3"
           >
             <FaEye />
             عرض التفاصيل

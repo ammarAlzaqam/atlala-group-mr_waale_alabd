@@ -376,25 +376,13 @@ button {
 .bg-move {
   background: url("/images/chaletHeroSec.png") no-repeat center/cover;
 
+  &.service {
+    background: url("/images/serviceHeroSec.jpg") no-repeat center/cover;
+  }
+
   @media (max-width: 767px) {
     animation: bg-mover 30s ease-in-out infinite;
     background-repeat: repeat;
-  }
-}
-
-.progress-circle {
-  stroke-dasharray: 126;
-  stroke-dashoffset: 126;
-  animation: progressCircle 3s linear infinite;
-}
-
-@keyframes progressCircle {
-  from {
-    stroke-dashoffset: 126;
-  }
-
-  to {
-    stroke-dashoffset: 0;
   }
 }
 

@@ -10,19 +10,18 @@ import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import ChaletDetailsPage from "./pages/ChaletDetailsPage";
 import { Toaster } from "react-hot-toast";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import { useChaletsLoader, useSheetChaletsList, useSheetNotes } from "./store";
 import buildBookings from "./utils/buildBookings";
 import "cally";
 import "aos/dist/aos.css";
 import Aos from "aos";
-import buildNotes from "./utils/buildNots";
+import ServiceDetailsPage from "./pages/ServiceDetailsPage";
 
 export default function App() {
   const setSheetChaletList = useSheetChaletsList(
     (state) => state.setSheetChaletList,
   );
-  const setSheetNotes = useSheetNotes((state) => state.setSheetNotes);
   const setChaletsLoader = useChaletsLoader((state) => state.setChaletsLoader);
 
   const sheetDataLink = import.meta.env.VITE_SHEET_API_URL;
@@ -42,22 +41,15 @@ export default function App() {
       setChaletsLoader(false);
 
       setSheetChaletList({
-        m8: buildBookings(data.m8, 8, null, data.m9),
-        m9: buildBookings(data.m9, 9, data.m8, data.m10),
+        m9: buildBookings(data.m9, 9, null, data.m10),
         m10: buildBookings(data.m10, 10, data.m9, null),
       });
 
-      setSheetNotes({
-        m8: buildNotes(data.note.m8),
-        m9: buildNotes(data.note.m9),
-        m10: buildNotes(data.note.m10),
-      });
-
-      console.log({
-        m8: buildNotes(data.note.m8),
-        m9: buildNotes(data.note.m9),
-        m10: buildNotes(data.note.m10),
-      });
+      // setSheetNotes({
+      //   m8: buildNotes(data.note.m8),
+      //   m9: buildNotes(data.note.m9),
+      //   m10: buildNotes(data.note.m10),
+      // });
 
       console.log({
         m8: buildBookings(data.m8, 8, null, data.m9),
@@ -87,6 +79,10 @@ export default function App() {
             </Route>
             <Route path="chalets/favorites" element={<FavoritesPage />} />
             <Route path="chalets/:chaletNum" element={<ChaletDetailsPage />} />
+            <Route
+              path="services/:serviceName"
+              element={<ServiceDetailsPage />}
+            />
           </Route>
         </Routes>
       </BrowserRouter>

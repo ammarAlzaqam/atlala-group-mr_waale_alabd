@@ -1,7 +1,5 @@
 import { getNumOfDays } from "./dateHelpers";
 
-const currentDay = new Date().getDate();
-
 const isEmpty = (v) => String(v).trim() === "";
 
 const isNumber = (v) => !isNaN(Number(v));

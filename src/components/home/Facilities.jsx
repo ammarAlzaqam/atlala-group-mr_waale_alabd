@@ -91,7 +91,16 @@ export default function Facilities() {
           >
             {facilities.map(
               (
-                { images, label, title, des, price, availability, icon },
+                {
+                  coverImg,
+                  images,
+                  label,
+                  title,
+                  des,
+                  price,
+                  availability,
+                  icon,
+                },
                 index,
               ) => (
                 <SwiperSlide key={index}>
@@ -105,7 +114,7 @@ export default function Facilities() {
                       {/* coverImg and icon */}
                       <div className="relative">
                         <img
-                          src={images[0]}
+                          src={coverImg}
                           alt="facility-img"
                           className={clsx(
                             "w-full h-70 sm:h-55 object-cover rounded-xl transition-all duration-300",
