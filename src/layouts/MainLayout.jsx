@@ -12,7 +12,7 @@ export default function HomeLayout() {
   const setIsScrolled = useIsScrolled((state) => state.setIsScrolled);
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden">
       <Header />
 
       <main className="grow">
