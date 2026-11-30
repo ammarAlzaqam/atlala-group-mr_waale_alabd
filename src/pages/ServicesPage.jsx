@@ -53,6 +53,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-9">
             {servicesList.map(({ img, icon, title, des, adv, color, btn }) => (
               <div
+                data-aos="zoom-out"
                 key={title}
                 className={`relative group line-hover rounded-2xl shadow-lg flex flex-col transition-all duration-500 hover:-translate-y-2 ${color.shadowHover}`}
               >
@@ -170,7 +171,7 @@ export default function ServicesPage() {
 
 const TopTitle = ({ badge, title, des }) => {
   return (
-    <div className="flex flex-col items-center gap-2 hover">
+    <div data-aos="fade-in" className="flex flex-col items-center gap-2 hover">
       {/* badge */}
       <div className="px-6 py-1 bg-primary-100/70 rounded-3xl leading-[100%]">
         <span className="text-primary-600! font-bold text-[10px]">{badge}</span>
@@ -222,6 +223,7 @@ const TopTitle = ({ badge, title, des }) => {
 
 const AdvCard = ({ title, icon, index, label }) => (
   <a
+    data-aos={index % 2 == 0 ? "flip-left" : "flip-right"}
     href={`#${label}`}
     className={clsx(
       "relative flex flex-col items-center gap-5 py-5 px-3 shadow-lg shadow-gray-400/60 border border-gray-400/20 rounded-xl w-[calc(50%-8px)] md:w-[calc(25%-12px)] lg:w-[calc(20%-12.8px)] xl:w-[calc(14.2857%-13.71428px)]",
@@ -253,6 +255,7 @@ const FacilityCard = ({ facility }) => {
 
   return (
     <div
+      data-aos="fade-up"
       id={label}
       className={clsx(
         "bg-white rounded-xl flex! flex-col! shadow-lg group transition-transform duration-300 hover:-translate-y-2",

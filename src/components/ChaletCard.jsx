@@ -43,7 +43,10 @@ export default function ChaletCard({ ch }) {
   const firstValid = validData[0];
   const lastValid = validData.at(-1);
   return (
-    <div className="bg-white border border-secondary-500/15 shadow-lg rounded-2xl overflow-hidden transition-transform group duration-700 hover:-translate-y-2">
+    <div
+      data-aos="fade-up"
+      className="bg-white border border-secondary-500/15 shadow-lg rounded-2xl overflow-hidden transition-transform group duration-700 hover:-translate-y-2"
+    >
       <div className="flex flex-col gap-4 h-full">
         {/*//! imgs and absolute view, favIcon, price and distinctIcon */}
         <div className="relative h-72 overflow-hidden">

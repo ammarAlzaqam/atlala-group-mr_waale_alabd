@@ -147,6 +147,7 @@ import personIcon from "../assets/icons/facilities/list/people.png";
 import durationIcon from "../assets/icons/facilities/list/duration.png";
 import reservationIcon from "../assets/icons/facilities/list/reservation.png";
 import contactIcon from "../assets/icons/facilities/list/contact.png";
+import whatsAppIcon from "../assets/icons/facilities/list/whatsApp.png";
 import timeIcon from "../assets/icons/facilities/list/time.png";
 
 const facilities = [
@@ -176,7 +177,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "خدمة العملاء", des: "01255 555 3333", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "10 ص - 6 م", icon: timeIcon },
     ],
     hint: {
@@ -231,7 +233,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "خدمة العملاء", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "10 ص - 7 م", icon: timeIcon },
     ],
     hint: { title: "معلومة", des: "استخدام حمامات السباحة مجاني للنزلاء." },
@@ -275,7 +278,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "خدمة العملاء", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "10 ص - 7 م", icon: timeIcon },
     ],
     hint: { title: "معلومة", des: "يتوفر الشاطئ الخاص لنزلاء القرية." },
@@ -309,7 +313,8 @@ const facilities = [
       { title: "الحجز", des: "حسب الطلب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "يوميًا", icon: timeIcon },
     ],
     hint: { title: "للطلب", des: "الأسعار والتفاصيل حسب الأصناف المطلوبة." },
@@ -342,7 +347,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "خدمة العملاء", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "التوفر", des: "24 ساعة", icon: timeIcon },
     ],
     hint: {
@@ -378,7 +384,8 @@ const facilities = [
       { title: "الحجز", des: "حسب التوفر", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد الاستخدام", des: "يوميًا", icon: timeIcon },
     ],
     hint: {
@@ -415,7 +422,8 @@ const facilities = [
       { title: "الحجز", des: "حسب الطلب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "يوميًا", icon: timeIcon },
     ],
     hint: { title: "للطلب", des: "الأسعار حسب المنتجات والأصناف المطلوبة." },
@@ -449,7 +457,8 @@ const facilities = [
       { title: "الحجز", des: "حسب الطلب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "يوميًا", icon: timeIcon },
     ],
     hint: { title: "للطلب", des: "الأسعار حسب الأصناف والطلبات." },
@@ -491,7 +500,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "خدمة العملاء", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "10 ص - 7 م", icon: timeIcon },
     ],
     hint: {
@@ -537,7 +547,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "خدمة العملاء", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "يوميًا", icon: timeIcon },
     ],
     hint: {
@@ -583,7 +594,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "غير مطلوب", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "التوفر", des: "يوميًا", icon: timeIcon },
     ],
     hint: { title: "معلومة", des: "المسجد متاح لأداء الصلوات خلال اليوم." },
@@ -617,7 +629,8 @@ const facilities = [
       { title: "الحجز", des: "متاح", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "من خلال المكتب", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "يوميًا", icon: timeIcon },
     ],
     hint: {
@@ -668,7 +681,8 @@ const facilities = [
       { title: "الحجز", des: "حسب التوفر", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد الاستخدام", des: "يوميًا", icon: timeIcon },
     ],
     hint: {
@@ -718,7 +732,8 @@ const facilities = [
       { title: "الحجز", des: "غير مطلوب", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "داخل الهايبر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "يوميًا", icon: timeIcon },
     ],
     hint: { title: "معلومة", des: "تختلف الأسعار حسب المنتجات المتاحة." },
@@ -752,7 +767,8 @@ const facilities = [
       { title: "الحجز", des: "حسب التوفر", icon: reservationIcon },
     ],
     contactInfos: [
-      { title: "التواصل", des: "غير متوفر", icon: contactIcon },
+      { title: "خدمة العملاء", des: "01278663150", icon: contactIcon },
+      { title: "الواتساب", des: "01021387202", icon: whatsAppIcon },
       { title: "مواعيد العمل", des: "يوميًا", icon: timeIcon },
     ],
     hint: {

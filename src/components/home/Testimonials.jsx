@@ -24,7 +24,10 @@ export default function Testimonials() {
     <div className="relative flex justify-center py-12">
       <div className="container flex flex-col gap-6 sm:gap-12">
         {/*//? Head Title */}
-        <div className="flex z-3 flex-col items-center gap-3">
+        <div
+          data-aos="fade-in"
+          className="flex z-3 flex-col items-center gap-3"
+        >
           {/*//! title */}
           <div className="flex items-center gap-4">
             <img
@@ -50,7 +53,7 @@ export default function Testimonials() {
           </p>
         </div>
         {/*//? Swiper */}
-        <div className="relative z-3">
+        <div data-aos="fade-up" className="relative z-3">
           <Swiper
             modules={[Navigation, Autoplay]}
             loop={true}
@@ -170,7 +173,10 @@ export default function Testimonials() {
           </button>
         </div>
         {/*//? adv */}
-        <div className="relative rounded-3xl shadow z-3 px-4 py-8 md:p-10 pt-6 grid grid-cols-2 md:grid-cols-4 gap-6 bg-white w-full xl:max-w-10/12 xl:mx-auto">
+        <div
+          data-aos="zoom-out"
+          className="relative rounded-3xl shadow z-3 px-4 py-8 md:p-10 pt-6 grid grid-cols-2 md:grid-cols-4 gap-6 bg-white w-full xl:max-w-10/12 xl:mx-auto"
+        >
           {testimonialsAdvList.map(({ title, label, des, icon }) => (
             <div
               key={label}
@@ -196,11 +202,13 @@ export default function Testimonials() {
         </div>
       </div>
       <img
+        data-aos="flip-up"
         src={transparentBgImg}
         alt="see-bg-img"
         className="absolute hidden sm:block z-1 bottom-0 left-0 w-full opacity-50"
       />
       <img
+        data-aos="flip-up"
         src={transparentSmBgImg}
         alt="see-bg-img"
         className="absolute sm:hidden z-1 bottom-0 left-0 w-full h-145 object-cover opacity-50"

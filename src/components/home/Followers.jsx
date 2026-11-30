@@ -5,7 +5,7 @@ export default function Followers() {
   return (
     <div className="flex flex-col gap-6 my-12">
       {/*//! wave Img */}
-      <div className="relative">
+      <div className="relative" data-aos="flip-up">
         <img
           src={portoImg}
           alt="proto-img"
@@ -71,6 +71,7 @@ const FollowerCard = ({ item: { icon, count, suffix, title } }) => {
 
   return (
     <div
+      data-aos="zoom-in"
       ref={ref}
       className="relative bg-white px-4 pt-12 pb-8 flex flex-col items-center text-center gap-2 shadow-lg shadow-primary-400/20"
     >

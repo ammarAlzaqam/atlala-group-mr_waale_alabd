@@ -11,7 +11,7 @@ import ContactPage from "./pages/ContactPage";
 import ChaletDetailsPage from "./pages/ChaletDetailsPage";
 import { Toaster } from "react-hot-toast";
 import { useEffect } from "react";
-import { useChaletsLoader, useSheetChaletsList, useSheetNotes } from "./store";
+import { useChaletsLoader, useSheetChaletsList } from "./store";
 import buildBookings from "./utils/buildBookings";
 import "cally";
 import "aos/dist/aos.css";

@@ -17,6 +17,7 @@ const contactInfoList = [
   {
     FillIcon: IoLocationSharp,
     OutlineIcon: MdOutlineLocationOn,
+    label: "add",
     title: "العنوان",
     des: "على طريق الغرام علي بعد 1.5 كم من طريق القصر.",
     dir: "rtl",
@@ -34,6 +35,7 @@ const contactInfoList = [
   {
     FillIcon: MdLocalPhone,
     OutlineIcon: MdOutlineLocalPhone,
+    label: "phone",
     title: "الهاتف",
     des: "+20 127 866 3150",
     dir: "ltr",
@@ -51,6 +53,7 @@ const contactInfoList = [
   {
     FillIcon: IoLogoWhatsapp,
     OutlineIcon: FaWhatsapp,
+    label: "whats",
     title: "واتساب",
     des: "+20 102 138 7202",
     dir: "ltr",
@@ -68,6 +71,7 @@ const contactInfoList = [
   {
     FillIcon: MdEmail,
     OutlineIcon: MdOutlineMail,
+    label: "mail",
     title: "البريد الإلكتروني",
     des: "info@etlala.com",
     dir: "ltr",
@@ -85,6 +89,7 @@ const contactInfoList = [
   {
     FillIcon: FaClock,
     OutlineIcon: FaRegClock,
+    label: "work-hours",
     title: "ساعات العمل",
     des: "متاحون لخدمتكم على مدار 24 ساعة طوال أيام الأسبوع.",
     dir: "rtl",

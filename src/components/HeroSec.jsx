@@ -1,5 +1,6 @@
 import { MdOutlineArrowBackIos } from "react-icons/md";
 import { Link } from "react-router-dom";
+import { MovingDesText, MovingTitleText } from "./motion/TextOpacity";
 
 export default function HeroSec({ title, des }) {
   return (
@@ -13,12 +14,19 @@ export default function HeroSec({ title, des }) {
     >
       <div className="container flex flex-col gap-4 pb-50 sm:pb-40 pt-30 sm:pt-40">
         <div className="flex flex-col items-center text-center gap-2">
-          <h1 className="font-bold text-white! text-2xl sm:text-4xl text-shadow-lg text-shadow-black/80">
-            {title}
-          </h1>
-          <p className="text-sm sm:text-base max-w-120 font-bold text-white! text-shadow-md text-shadow-black/80">
-            {des}
-          </p>
+          <MovingTitleText
+            text={title}
+            className="font-bold text-white! text-2xl sm:text-4xl text-shadow-lg text-shadow-black/80"
+            effect="slideUp"
+            from="center"
+            duration="0.7"
+          />
+          <MovingDesText
+            text={des}
+            className="text-sm sm:text-base max-w-120 font-bold text-white! text-shadow-md text-shadow-black/80"
+            effect="blur"
+            staggerTime="0.07"
+          />
         </div>
       </div>
     </div>

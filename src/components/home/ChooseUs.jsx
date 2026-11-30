@@ -5,7 +5,8 @@ export default function ChooseUs() {
   return (
     <div className="flex justify-center pt-10 pb-16 bg-primary-100/20">
       <div className="container flex flex-col items-center gap-16">
-        <div className="text-center flex flex-col gap-4">
+        {/*//! Title && Des */}
+        <div data-aos="fade-in" className="text-center flex flex-col gap-4">
           <h2 className="text-2xl md:text-3xl font-bold">
             لماذا تختار "إطلالة العقارية"؟
           </h2>
@@ -14,9 +15,11 @@ export default function ChooseUs() {
             التفاصيل.
           </p>
         </div>
+        {/*//! Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {chooseUsList.map((el, index) => (
             <div
+              data-aos="zoom-out"
               key={el.title}
               className={clsx(
                 index + 1 === chooseUsList.length &&

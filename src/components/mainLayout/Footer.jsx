@@ -9,7 +9,11 @@ import logoIcon from "../../assets/icons/logo2.png";
 
 export default function Footer() {
   return (
-    <div className="bg-white! flex flex-col items-center justify-center gap-10 pt-10">
+    <div
+      data-aos="fade-in"
+      className="bg-white! flex flex-col items-center justify-center gap-10 pt-10"
+    >
+      {/*//! Footer secs */}
       <div className="container grid grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-10">
         <div className="col-span-2 flex flex-col gap-4">
           <div className="flex items-center gap-1">
@@ -124,6 +128,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      {/*//! © Copy rights */}
       <div className="container text-center py-6 border-t border-secondary-500/50">
         <p className="text-sm text-secondary-400!">
           © 2026 إطلالة العقارية. جميع الحقوق محفوظة

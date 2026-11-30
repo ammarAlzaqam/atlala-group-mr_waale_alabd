@@ -277,7 +277,7 @@ export function Gallery({ images = [], label = "", title = "" }) {
         >
           {activeIndex + 1}
           <span className="mx-1 opacity-50">/</span>
-          <span className="opacity-70">{images.length}</span>
+          <span className="opacity-70 text-gray-300!">{images.length}</span>
         </div>
 
         {/* =========================
@@ -534,8 +534,11 @@ export function Gallery({ images = [], label = "", title = "" }) {
                       `
                         absolute
 
-                        bottom-1.5
-                        right-1.5
+                        bottom-1
+                        right-1
+
+                        sm:bottom-1.5
+                        sm:right-1.5
 
                         min-w-5
                         h-5
@@ -551,7 +554,7 @@ export function Gallery({ images = [], label = "", title = "" }) {
                         bg-black/50
                         backdrop-blur-sm
 
-                        text-white
+                        text-secondary-200!
 
                         text-[10px]
                         font-medium

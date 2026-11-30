@@ -6,9 +6,11 @@ import starSharpIcon from "../assets/icons/decor/star-sharp.png";
 import locationBg from "../assets/images/contact-info/location-bg.png";
 import { useState } from "react";
 import PageLoader from "../components/PageLoader";
+import clsx from "clsx";
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(true);
+  const [clicked, setClicked] = useState("");
 
   return (
     <div className="flex flex-col gap-8 pb-8">
@@ -23,7 +25,10 @@ export default function ContactPage() {
           {/*//! Contact Information */}
           <div className="flex flex-col gap-5 lg:w-2/5">
             {/* title */}
-            <div className="flex flex-col items-center gap-2">
+            <div
+              data-aos="fade-in"
+              className="flex flex-col items-center gap-2"
+            >
               <h2 className="text-2xl font-semibold">معلومات التواصل</h2>
               {/* modern Under line */}
               <div className="relative flex gap-2">
@@ -75,45 +80,28 @@ export default function ContactPage() {
             {/* contact infos */}
             <div className="flex flex-col gap-3">
               {contactInfoList.map(
-                ({ FillIcon, OutlineIcon, title, des, dir, color, hover }) => (
-                  <div
-                    key={title}
-                    className={`relative overflow-hidden group px-4 py-6 rounded-lg shadow shadow-accent-500/30 ${hover.shadow} flex items-center justify-between gap-4 transition-all duration-500 hover:shadow-primary-700/30 active:shadow-primary-700/30`}
-                  >
-                    {/* icon, title and des */}
-                    <div className="flex items-center gap-4 transition-all duration-500 group-hover:scale-0 group-hover:opacity-0 group-hover:translate-x-80 group-active:scale-0 group-active:opacity-0 group-active:translate-x-80">
-                      {/* Fill Icon */}
-                      <div
-                        className={`bg-white ${color.shadow} p-3 rounded-full`}
-                      >
-                        <FillIcon className={`text-2xl ${color.text}`} />
-                      </div>
-                      {/* Details (title, des) */}
-                      <div className="flex flex-col">
-                        <h3 className="text-lg font-bold">{title}</h3>
-                        <p className="text-sm sm:text-[16px]" dir={dir}>
-                          {des}
-                        </p>
-                      </div>
-                    </div>
-                    <OutlineIcon
-                      className={`shrink-0 text-2xl text-accent-500 transition-all duration-500 group-hover:scale-0 group-hover:opacity-0 group-hover:-translate-x-20  group-active:scale-0 group-active:opacity-0 group-active:-translate-x-20`}
-                    />
-                    {/* Hover content */}
-                    <div className="absolute opacity-0 translate-y-full z-2 bottom-1/2 right-1/2 translate-1/2 w-full h-full flex flex-col text-center justify-center items-center transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-1/2 group-active:opacity-100 group-active:translate-y-1/2">
-                      <h3 className="text-lg font-bold text-white!">{title}</h3>
-                      <p
-                        className="text-white/95! max-w-80 font-semibold text-shadow-md text-shadow-black/50"
-                        dir={dir}
-                      >
-                        {des}
-                      </p>
-                    </div>
-                    {/* Hover bg-img */}
-                    <div
-                      className={`absolute top-0 right-0 w-full h-full rounded-lg z-1 transition-all -translate-y-5 duration-500 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-active:opacity-100 group-active:translate-y-0 bg-cover bg-center ${hover?.bgImg}`}
-                    />
-                  </div>
+                ({
+                  FillIcon,
+                  OutlineIcon,
+                  label,
+                  title,
+                  des,
+                  dir,
+                  color,
+                  hover,
+                }) => (
+                  <ContactInfoCard
+                    FillIcon={FillIcon}
+                    OutlineIcon={OutlineIcon}
+                    label={label}
+                    title={title}
+                    des={des}
+                    dir={dir}
+                    color={color}
+                    hover={hover}
+                    clicked={clicked}
+                    setClicked={setClicked}
+                  />
                 ),
               )}
             </div>
@@ -203,3 +191,79 @@ export default function ContactPage() {
     </div>
   );
 }
+
+const ContactInfoCard = ({
+  FillIcon,
+  OutlineIcon,
+  label,
+  title,
+  des,
+  dir,
+  color,
+  hover,
+  clicked,
+  setClicked,
+}) => {
+  return (
+    <div
+      onClick={() => setClicked(() => (clicked === label ? "" : label))}
+      key={label}
+      className={clsx(
+        `relative overflow-hidden group px-4 py-6 rounded-lg shadow shadow-accent-500/30 ${hover.shadow} flex items-center justify-between gap-4 transition-all duration-500 hover:shadow-primary-700/30`,
+        clicked === label && "shadow-primary-700/30 sm:shadow-accent-500/30",
+      )}
+    >
+      {/* icon, title and des */}
+      <div
+        className={clsx(
+          "flex items-center gap-4 transition-all duration-500 group-hover:scale-0 group-hover:opacity-0 group-hover:translate-x-80",
+          clicked === label &&
+            "scale-0 opacity-0 translate-x-80 sm:scale-100 sm:opacity-100 sm:translate-x-0",
+        )}
+      >
+        {/* Fill Icon */}
+        <div className={`bg-white ${color.shadow} p-3 rounded-full`}>
+          <FillIcon className={`text-2xl ${color.text}`} />
+        </div>
+        {/* Details (title, des) */}
+        <div className="flex flex-col">
+          <h3 className="text-lg font-bold">{title}</h3>
+          <p className="text-sm sm:text-[16px]" dir={dir}>
+            {des}
+          </p>
+        </div>
+      </div>
+      <OutlineIcon
+        className={clsx(
+          `shrink-0 text-2xl text-accent-500 transition-all duration-500 group-hover:scale-0 group-hover:opacity-0 group-hover:-translate-x-20`,
+          clicked === label &&
+            "scale-0 opacity-0 -translate-x-20 sm:scale-100 sm:opacity-100 sm:translate-x-0",
+        )}
+      />
+      {/* Hover content */}
+      <div
+        className={clsx(
+          "absolute opacity-0 translate-y-full z-2 bottom-1/2 right-1/2 translate-1/2 w-full h-full flex flex-col text-center justify-center items-center transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-1/2",
+          clicked === label &&
+            "opacity-100 translate-y-1/2! sm:opacity-0 sm:translate-y-full sm:translate-1/2",
+        )}
+      >
+        <h3 className="text-lg font-bold text-white!">{title}</h3>
+        <p
+          className="text-white/95! max-w-80 font-semibold text-shadow-md text-shadow-black/50"
+          dir={dir}
+        >
+          {des}
+        </p>
+      </div>
+      {/* Hover bg-img */}
+      <div
+        className={clsx(
+          `absolute top-0 right-0 w-full h-full rounded-lg z-1 transition-all -translate-y-5 duration-500 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 bg-cover bg-center ${hover?.bgImg}`,
+          clicked === label &&
+            "opacity-100 translate-y-0 sm:opacity-0 sm:translate-y-5",
+        )}
+      />
+    </div>
+  );
+};

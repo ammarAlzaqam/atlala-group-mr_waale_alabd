@@ -187,7 +187,10 @@ export default function ChaletsPage() {
             <Filters />
             <div className="flex flex-col gap-4 grow">
               {/* head title */}
-              <div className="flex items-start md:items-center justify-between">
+              <div
+                data-aos="fade-in"
+                className="flex items-start md:items-center justify-between"
+              >
                 {/*//TODO => Num of chalets */}
                 <div className="flex flex-col gap-2">
                   <h3 className="font-bold text-xl md:text-2xl leading-[120%]">

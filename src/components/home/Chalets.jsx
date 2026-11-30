@@ -11,7 +11,10 @@ export default function Chalets() {
   return (
     <div className="flex z-10 justify-center py-10 bg-primary-300/10">
       <div className="container flex flex-col gap-8">
-        <div className="flex flex-col md:flex-row items-end justify-between gap-5">
+        <div
+          data-aos="fade-in"
+          className="flex flex-col md:flex-row items-end justify-between gap-5"
+        >
           <div className="flex flex-col gap-4">
             <h1 className="text-3xl font-bold">استكشف أفخم الشاليهات</h1>
             <p className="text-sm">

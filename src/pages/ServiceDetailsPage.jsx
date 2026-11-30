@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Gallery } from "../components/Gallery";
 
-import { CiClock2 } from "react-icons/ci";
-import { IoIosArrowBack } from "react-icons/io";
+import { CiClock2, CiPlay1 } from "react-icons/ci";
+import { IoIosArrowBack, IoMdPlay } from "react-icons/io";
 import { MdMiscellaneousServices } from "react-icons/md";
+import { FaCheck } from "react-icons/fa6";
 
 import clsx from "clsx";
 import toast from "react-hot-toast";
@@ -13,11 +14,17 @@ import facilities from "../constants/facilities";
 
 import { useIsScrolled } from "../store";
 
+import serviceVideo from "../assets/videos/aquapark.mp4";
+import { IoLocationOutline } from "react-icons/io5";
+
 const ServiceDetailsPage = () => {
   const { serviceName } = useParams();
   const navigate = useNavigate();
+  const [isPlay, setIsPlay] = useState(false);
 
   const service = facilities.find((f) => f.label === serviceName);
+
+  const videoRef = useRef(null);
 
   useEffect(() => {
     if (!service) {
@@ -31,8 +38,9 @@ const ServiceDetailsPage = () => {
     <div className="flex flex-col">
       <SrHeroSec service={service} />
       <div className="flex justify-center">
-        <div className="container flex flex-col gap-5">
-          <div className="grid grid-cols-5 gap-12">
+        <div className="container flex flex-col gap-5 pb-6">
+          {/*//! Service (title, infos) and images */}
+          <div className="grid grid-cols-5 gap-12 pb-8">
             {/*//! Services Details */}
             <div className="col-span-5 md:col-span-2 flex flex-col gap-8">
               {/* subTitle, longDes */}
@@ -80,6 +88,95 @@ const ServiceDetailsPage = () => {
               label={service?.label}
             />
           </div>
+          {/*//! Service (about, contact) and video */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+            {/*//* Right des */}
+            <div className="flex flex-col gap-8">
+              {/* title and aboutText */}
+              <div className="flex flex-col gap-4">
+                <h2 className="font-bold text-2xl">عن {service.title}</h2>
+                <p>{service.about}</p>
+              </div>
+              {/* details list */}
+              <div className="flex flex-col gap-3">
+                {service.details.map((item) => (
+                  <div key={item} className="flex items-center gap-4">
+                    <div className="w-7 h-7 flex items-center p-1.5 justify-center bg-primary-100 rounded-full">
+                      <FaCheck className=" text-primary-600! w-full h-full object-contain" />
+                    </div>
+                    <p>{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/*//* Left Video */}
+            <div className="relative aspect-square md:aspect-video rounded-2xl overflow-hidden">
+              <video
+                src={serviceVideo}
+                poster={service.coverImg}
+                ref={videoRef}
+                controls={isPlay}
+                className={clsx(
+                  "w-full h-full flex-1",
+                  isPlay ? " object-contain" : " object-cover",
+                )}
+              >
+                الفيديو غير متوفر
+              </video>
+              <div
+                className={clsx(
+                  "absolute top-0 right-0 w-full h-full flex justify-center items-center transition-opacity bg-neutral-800/50 rounded-2xl",
+                  isPlay && "opacity-0 pointer-events-none",
+                )}
+              >
+                <div
+                  className={clsx(
+                    "relative z-10 flex justify-center items-center p-2.5 w-16 h-16 bg-primary-400/60 rounded-full border-3 border-primary-400/80 cursor-pointer",
+                    "play-icon-wrapper transition-all hover:scale-110 hover:border-secondary-500",
+                  )}
+                  onClick={() => {
+                    setIsPlay(true);
+                    videoRef.current.play();
+                  }}
+                >
+                  <IoMdPlay className="text-white w-full h-full" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col-reverse md:grid md:grid-cols-2 gap-x-12 gap-y-16 py-12">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d252.8352475840224!2d27.170587299797923!3d31.369400834527145!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1462015424b892b1%3A0x46702d1a3bc456d5!2z2YXYs9is2K8g2KjZiNix2KrZiCDZhdi32LHZiNit!5e1!3m2!1sar!2seg!4v1790414723720!5m2!1sar!2seg"
+              width="100%"
+              style={{ border: 0, borderRadius: "18px" }}
+              className="aspect-square md:aspect-video"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+            <div className="flex flex-col gap-7 md:gap-9">
+              <h1 className="font-bold text-2xl">تواصل معنا</h1>
+              <div className="flex flex-col md:flex-row md:flex-wrap gap-3 md:gap-8">
+                {service.contactInfos.map((item) => (
+                  <div className="flex items-center gap-5">
+                    <img
+                      src={item.icon}
+                      alt="contact-icon"
+                      className="w-8 h-8 object-contain green-img-filter"
+                    />
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-lg">{item.title}</p>
+                      <p>{item.des}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-col gap-1 items-center text-center p-4 bg-primary-200/30 rounded-2xl ">
+                <h3 className="font-bold text-lg">للاستفسارات والاستعلامات</h3>
+                <p>يرجي التواصل معنا عبر الهاتف او واتساب</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -89,6 +186,8 @@ const ServiceDetailsPage = () => {
 //! HeroSec
 import logo from "../assets/icons/logo.png";
 import srDetailsIcon from "../assets/icons/facilities/list/serviceDetails.png";
+import { BiPlay } from "react-icons/bi";
+import { FaPlay } from "react-icons/fa";
 
 function SrHeroSec({ service }) {
   const isScrolled = useIsScrolled((state) => state.isScrolled);

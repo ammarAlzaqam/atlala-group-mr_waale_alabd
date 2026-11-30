@@ -13,7 +13,7 @@ export default function AboutUs() {
         {/*//! Details */}
         <div className="flex flex-col gap-6 shrink-0">
           {/*//* About title and des */}
-          <div className="flex flex-col items-start gap-4">
+          <div data-aos="fade-in" className="flex flex-col items-start gap-4">
             {/* Head title */}
             <div className="relative flex items-center gap-1 *:shrink-0">
               <img
@@ -44,8 +44,9 @@ export default function AboutUs() {
           </div>
           {/*//* About Infos */}
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
-            {aboutInfos.map(({ title, des, icon, label }) => (
+            {aboutInfos.map(({ title, des, icon, label }, index) => (
               <div
+                data-aos={index % 2 == 0 ? "fade-left" : "fade-right"}
                 className="relative group overflow-hidden flex flex-col items-center gap-3 bg-white rounded-xl p-4 pb-8 shadow-md shadow-primary-400/20"
                 key={label}
               >
@@ -84,11 +85,15 @@ export default function AboutUs() {
         {/*//! Img */}
         <div className="relative">
           <img
+            data-aos="fade-in"
             src={protoImg}
             className="z-1 aspect-square sm:aspect-12/8 2xl:aspect-video object-cover rounded-tr-[50%] sm:rounded-tr-[70%] rounded-br-[80px]"
           />
           <div className="absolute z-2 -bottom-3 -left-18 md:-left-25 2xl:-left-35 translate-y-10/12 w-[115%] sm:w-[110%] 2xl:w-full h-50 sm:h-90 bg-main-bg rounded-tr-[100%] rounded-tl-[100%]" />
-          <div className="absolute z-3 -bottom-10 sm:-bottom-7 left-[15%] md:left-[20%] lg:left-[10%] 2xl:left-[15%] rounded-2xl bg-primary-500 px-4 sm:px-8 py-3 flex flex-col sm:flex-row items-center gap-1 sm:gap-6">
+          <div
+            data-aos="zoom-out"
+            className="absolute z-3 -bottom-10 sm:-bottom-7 left-[15%] md:left-[20%] lg:left-[10%] 2xl:left-[15%] rounded-2xl bg-primary-500 px-4 sm:px-8 py-3 flex flex-col sm:flex-row items-center gap-1 sm:gap-6"
+          >
             <img
               src={officeIcon}
               alt="office-icon"
@@ -101,7 +106,10 @@ export default function AboutUs() {
         </div>
       </div>
       <div className="container z-2">
-        <div className="bg-primary-100/60 rounded-3xl px-6 md:px-10 py-6 flex flex-col md:flex-row justify-between gap-4 md:gap-12">
+        <div
+          data-aos="fade-up"
+          className="bg-primary-100/60 rounded-3xl px-6 md:px-10 py-6 flex flex-col md:flex-row justify-between gap-4 md:gap-12"
+        >
           <img
             src={reefImg}
             alt="reef-img"
