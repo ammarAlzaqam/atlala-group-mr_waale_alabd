@@ -12,8 +12,8 @@ const navLinks = [
   },
   {
     icon: chaletsIcon,
-    name: "الشاليهات",
-    route: "/chalets",
+    name: "المصايف",
+    route: "/options",
   },
   {
     icon: servicesIcon,

@@ -17,6 +17,8 @@ import "cally";
 import "aos/dist/aos.css";
 import Aos from "aos";
 import ServiceDetailsPage from "./pages/ServiceDetailsPage";
+import OptionsPage from "./pages/OptionsPage";
+import SiwaPage from "./pages/Siwa";
 
 export default function App() {
   const setSheetChaletList = useSheetChaletsList(
@@ -72,13 +74,19 @@ export default function App() {
           <Route path="/" element={<Layout />}>
             <Route path="/" element={<MainLayout />}>
               <Route index element={<HomePage />} />
-              <Route path="chalets" element={<ChaletsPage />} />
+              <Route path="options" element={<OptionsPage />} />
+              <Route path="options/chalets" element={<ChaletsPage />} />
+              <Route path="options/siwa" element={<SiwaPage />} />
+              <Route path="chalets/favorites" element={<FavoritesPage />} />
+              <Route
+                path="chalets/:chaletNum"
+                element={<ChaletDetailsPage />}
+              />
               <Route path="services" element={<ServicesPage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="contact" element={<ContactPage />} />
             </Route>
-            <Route path="chalets/favorites" element={<FavoritesPage />} />
-            <Route path="chalets/:chaletNum" element={<ChaletDetailsPage />} />
+
             <Route
               path="services/:serviceName"
               element={<ServiceDetailsPage />}
