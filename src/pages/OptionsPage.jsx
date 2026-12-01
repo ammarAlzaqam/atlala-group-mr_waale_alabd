@@ -1,5 +1,4 @@
 import HeroSec from "../components/HeroSec";
-import protoImg from "../assets/images/options/porto.jpg";
 import options from "../constants/options";
 import { Link } from "react-router-dom";
 
