@@ -27,7 +27,7 @@ export default function OptionsPage() {
                 <div className="card-actions justify-end">
                   <Link
                     to={link}
-                    className="btn btn-primary bg-primary-500! text-white!"
+                    className="btn btn-primary bg-primary-500! text-white! border-0 shadow-md shadow-primary-500!"
                   >
                     تفاصيل الخدمة
                   </Link>
